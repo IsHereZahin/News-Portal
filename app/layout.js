@@ -1,16 +1,21 @@
-import localFont from "next/font/local";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import Marquee from "@/components/Marquee";
 import "./globals.css";
 
 export const metadata = {
-  title: "News Portal",
-  description: "A News Portal application built with Next.js and Tailwind CSS",
+  title: "The News Island",
+  description: "A news application built with Next.js and Tailwind CSS",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
+      <body className="bg-gray-50 text-black">
+        <Header />
+        <Marquee />
         {children}
+        <Footer />
       </body>
     </html>
   );
