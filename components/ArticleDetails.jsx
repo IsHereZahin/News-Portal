@@ -41,7 +41,7 @@ export default function ArticleDetails({ article, dictionary }) {
                 <aside className="lg:col-span-1">
                     <div className="sticky top-8 space-y-6">
                         <div>
-                            <h3 className="text-lg font-medium mb-2">{author}</h3>
+                            <h3 className="text-lg font-medium mb-2">{dictionary.writer}: <strong>{author}</strong></h3>
                             <p className="text-sm text-gray-600 mb-4">{getDateDifferenceFromNow(pubDate)}</p>
                         </div>
 

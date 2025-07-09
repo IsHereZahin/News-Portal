@@ -1,4 +1,3 @@
-import "../globals.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Marquee from "@/components/Marquee";
@@ -9,14 +8,12 @@ export default async function RootLayout({ children, params: { lang }, modal }) 
   // console.log("Language:", lang);
 
   return (
-    <html lang="en">
-      <body className="bg-gray-50 text-black">
-        {modal}
-        <Header dictionary={dictionary} lang={lang} />
-        <Marquee dictionary={dictionary} />
-        {children}
-        <Footer dictionary={dictionary} />
-      </body>
-    </html>
+    <>
+      {modal}
+      <Header dictionary={dictionary} lang={lang} />
+      <Marquee dictionary={dictionary} />
+      {children}
+      <Footer dictionary={dictionary} />
+    </>
   );
 }
