@@ -39,7 +39,7 @@ export default function NewsCard({ article }) {
                 </div>
 
                 <Link
-                    href={`/articles/${article_id}`}
+                    href={`/articles/${article_id}`} scroll={false}
                     className="text-xl font-medium mb-3 leading-tight hover:text-black transition-colors"
                 >
                     {title}

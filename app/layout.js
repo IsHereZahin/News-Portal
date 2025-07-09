@@ -8,10 +8,11 @@ export const metadata = {
   description: "A news application built with Next.js and Tailwind CSS",
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children, modal }) {
   return (
     <html lang="en">
       <body className="bg-gray-50 text-black">
+        {modal}
         <Header />
         <Marquee />
         {children}

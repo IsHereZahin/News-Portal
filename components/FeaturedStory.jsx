@@ -20,9 +20,9 @@ export default function FeaturedStory({ article }) {
                             </span>
                             <CommentCount count={comments || 0} />
                         </div>
-                        <h2 className="text-3xl lg:text-4xl font-normal leading-tight mb-4">
+                        <Link href={`/articles/${article_id}`} className="text-3xl lg:text-4xl font-normal leading-tight mb-4">
                             {title}
-                        </h2>
+                        </Link>
                         <p className="text-gray-600 mb-6 leading-relaxed">
                             {truncateText(description, 300) || "No description available."}
                         </p>
@@ -39,7 +39,7 @@ export default function FeaturedStory({ article }) {
                                 </div>
                             </div>
                             <Link
-                                href={`/articles/${article.article_id}`}
+                                href={`/articles/${article_id}`}
                                 className="text-sm hover:text-gray-600 transition-colors"
                             >
                                 Read more →
