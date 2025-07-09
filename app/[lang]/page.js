@@ -12,7 +12,7 @@ export default async function HomePage({ params: { lang } }) {
     ) || articles[0];
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-8">
+    <main className="max-w-7xl mx-auto px-4 py-8 mb-16">
       {articles.length > 0 ? (
         <>
           <FeaturedStory lang={lang} article={featuredStory} />

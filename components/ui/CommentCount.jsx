@@ -1,5 +1,5 @@
-export default function CommentCount({ count }) {
+export default function CommentCount({ dictionary, count }) {
     return (
-        <span className="text-sm text-gray-600">{count} Comments</span>
+        <span className="text-sm text-gray-600">{count} {dictionary.comments}</span>
     );
 }

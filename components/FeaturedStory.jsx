@@ -5,9 +5,11 @@ import AuthorAvatar from "./ui/AuthorAvatar";
 import AuthorName from "./ui/AuthorName";
 import CommentCount from "./ui/CommentCount";
 import PublishedTime from "./ui/PublishedTime";
+import { getDictionary } from "@/app/[lang]/dictionaries";
 
-export default function FeaturedStory({ article, lang }) {
+export default async function FeaturedStory({ article, lang }) {
     const { article_id, title, description, pubDate, author, avatar, comments, category, image_url } = article;
+    const dictionary = await getDictionary(lang);
 
     return (
         <section className="mb-12">
@@ -16,9 +18,9 @@ export default function FeaturedStory({ article, lang }) {
                     <div className="order-2 lg:order-1 p-8">
                         <div className="flex items-center space-x-4 mb-4">
                             <span className="px-3 py-1 bg-black text-white text-xs rounded-full">
-                                Featured
+                                {category}
                             </span>
-                            <CommentCount count={comments || 0} />
+                            <CommentCount dictionary={dictionary} count={comments || 0} />
                         </div>
                         <Link href={`/${lang}/articles/${article_id}`} className="text-3xl lg:text-4xl font-normal leading-tight mb-4">
                             {title}
@@ -42,7 +44,7 @@ export default function FeaturedStory({ article, lang }) {
                                 href={`${lang}/articles/${article_id}`}
                                 className="text-sm hover:text-gray-600 transition-colors"
                             >
-                                Read more →
+                                {dictionary.readMore} →
                             </Link>
                         </div>
                     </div>

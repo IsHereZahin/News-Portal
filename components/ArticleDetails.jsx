@@ -6,7 +6,7 @@ export default function ArticleDetails({ article, dictionary }) {
     const { article_id, title, description, content, pubDate, author, avatar, comments, category, image_url } = article;
 
     return (
-        <main className="max-w-7xl mx-auto px-4 py-8">
+        <main className="max-w-7xl mx-auto px-4 py-8 mb-16">
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                 <article className="lg:col-span-3">
                     <header className="mb-8">

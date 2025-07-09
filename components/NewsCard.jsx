@@ -5,9 +5,11 @@ import AuthorAvatar from "./ui/AuthorAvatar";
 import AuthorName from "./ui/AuthorName";
 import CommentCount from "./ui/CommentCount";
 import PublishedTime from "./ui/PublishedTime";
+import { getDictionary } from "@/app/[lang]/dictionaries";
 
-export default function NewsCard({ article, lang }) {
+export default async function NewsCard({ article, lang }) {
     const { article_id, title, description, pubDate, author, avatar, comments, category, image_url } = article;
+    const dictionary = await getDictionary(lang);
 
     return (
         <article className="bg-white rounded-lg shadow-sm overflow-hidden news-card">
@@ -35,7 +37,7 @@ export default function NewsCard({ article, lang }) {
                         ))
                     )}
 
-                    <CommentCount count={comments || 0} />
+                    <CommentCount dictionary={dictionary} count={comments || 0} />
                 </div>
 
                 <Link

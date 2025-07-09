@@ -8,13 +8,13 @@ export default function NotFound() {
   const id = params?.id;
 
   return (
-    <section className="min-h-[80vh] flex items-center justify-center bg-gray-100 dark:bg-neutral-900 px-6">
+    <section className="min-h-screen flex items-center justify-center bg-gray-100">
       <div className="max-w-xl text-center">
-        <h1 className="text-7xl font-bold text-gray-900 dark:text-white mb-4">
+        <h1 className="text-7xl font-bold text-gray-900 mb-4">
           404!
         </h1>
 
-        <p className="text-2xl text-gray-700 dark:text-gray-300 mb-6">
+        <p className="text-2xl text-gray-700 mb-6">
           This article with <strong>{id}</strong> id was not found!
         </p>
 
