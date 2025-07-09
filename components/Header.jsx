@@ -1,17 +1,16 @@
-import Image from "next/image";
+import { getArticles } from "@/data/getData";
 import PodcastIcon from "./icons/PodcastIcon";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
-import { getArticles } from "@/data/getData";
 
-export default async function Header() {
+export default async function Header({ dictionary, lang }) {
     const articles = await getArticles();
     const articleCount = articles.length;
 
     return (
         <header className="bg-white border-b border-gray-200 px-4 py-3">
             <div className="max-w-7xl mx-auto flex items-center justify-between">
-                <Logo />
+                <Logo lang={lang} dictionary={dictionary} />
 
                 <div className="flex items-center space-x-6">
                     {/* Subscriber Button : Students don't have to do anything with it */}
@@ -27,21 +26,21 @@ export default async function Header() {
                             href="#"
                             className="text-sm hover:text-gray-600 transition-colors"
                         >
-                            World
+                            {dictionary.world}
                         </a>
                         <a
                             href="#"
                             className="text-sm hover:text-gray-600 transition-colors"
                         >
-                            Business
+                            {dictionary.business}
                         </a>
                         <a
                             href="#"
                             className="text-sm hover:text-gray-600 transition-colors"
                         >
-                            Lifestyle
+                            {dictionary.lifestyle}
                         </a>
-                        <LanguageSwitcher />
+                        <LanguageSwitcher lang={lang} />
                     </nav>
                 </div>
             </div>

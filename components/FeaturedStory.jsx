@@ -6,7 +6,7 @@ import AuthorName from "./ui/AuthorName";
 import CommentCount from "./ui/CommentCount";
 import PublishedTime from "./ui/PublishedTime";
 
-export default function FeaturedStory({ article }) {
+export default function FeaturedStory({ article, lang }) {
     const { article_id, title, description, pubDate, author, avatar, comments, category, image_url } = article;
 
     return (
@@ -20,7 +20,7 @@ export default function FeaturedStory({ article }) {
                             </span>
                             <CommentCount count={comments || 0} />
                         </div>
-                        <Link href={`/articles/${article_id}`} className="text-3xl lg:text-4xl font-normal leading-tight mb-4">
+                        <Link href={`/${lang}/articles/${article_id}`} className="text-3xl lg:text-4xl font-normal leading-tight mb-4">
                             {title}
                         </Link>
                         <p className="text-gray-600 mb-6 leading-relaxed">
@@ -39,7 +39,7 @@ export default function FeaturedStory({ article }) {
                                 </div>
                             </div>
                             <Link
-                                href={`/articles/${article_id}`}
+                                href={`${lang}/articles/${article_id}`}
                                 className="text-sm hover:text-gray-600 transition-colors"
                             >
                                 Read more →

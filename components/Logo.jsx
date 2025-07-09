@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-export default function Logo() {
+export default function Logo({ dictionary, lang }) {
     return (
         <div className="flex gap-2 items-center">
-            <Link href="/" className="flex items-center">
+            <Link href={`/${lang}`} className="flex items-center">
                 <Image
                     src="/assets/logo.png"
                     alt="Logo"
@@ -13,7 +13,7 @@ export default function Logo() {
                     height={32}
                 />
                 <h1 className="text-xl font-bold tracking-wider">
-                    The News Island
+                    {dictionary.siteName}
                 </h1>
             </Link>
         </div>

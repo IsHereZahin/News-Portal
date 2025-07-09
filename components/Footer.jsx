@@ -1,17 +1,17 @@
-export default function Footer() {
+export default function Footer({ dictionary }) {
     return (
         <footer className="bg-white border-t border-gray-200 mt-16 py-8">
             <div className="max-w-7xl mx-auto px-4 text-center">
                 <p className="text-sm text-gray-600">
-                    © {new Date().getFullYear()}{" "}
+                    © {dictionary.year}{" "}
                     <a
-                        href="https://learnwithsumit.com/"
-                        title="Learn with Sumit"
+                        href="#"
+                        title={dictionary.siteName}
                         className="text-gray-600 hover:underline"
                     >
-                        Learn with Sumit
+                        {dictionary.siteName}
                     </a>
-                    . All rights reserved.
+                    . {dictionary.allRights}
                 </p>
             </div>
         </footer>

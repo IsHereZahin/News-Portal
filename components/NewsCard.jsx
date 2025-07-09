@@ -6,7 +6,7 @@ import AuthorName from "./ui/AuthorName";
 import CommentCount from "./ui/CommentCount";
 import PublishedTime from "./ui/PublishedTime";
 
-export default function NewsCard({ article }) {
+export default function NewsCard({ article, lang }) {
     const { article_id, title, description, pubDate, author, avatar, comments, category, image_url } = article;
 
     return (
@@ -39,7 +39,7 @@ export default function NewsCard({ article }) {
                 </div>
 
                 <Link
-                    href={`/articles/${article_id}`} scroll={false}
+                    href={`${lang}/articles/${article_id}`} scroll={false}
                     className="text-xl font-medium mb-3 leading-tight hover:text-black transition-colors"
                 >
                     {title}

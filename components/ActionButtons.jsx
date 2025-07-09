@@ -5,7 +5,7 @@ import BookmarkIcon from "./icons/BookmarkIcon";
 import ClockIcon from "./icons/ClockIcon";
 import ShareIcon from "./icons/ShareIcon";
 
-export default function ActionButtons({ readTime = "7 min read" }) {
+export default function ActionButtons({ dictionary, readTime = "7 min read" }) {
     const [shared, setShared] = useState(false);
 
     async function handleShare() {
@@ -13,15 +13,15 @@ export default function ActionButtons({ readTime = "7 min read" }) {
             try {
                 await navigator.share({
                     title: document.title,
-                    text: "Check out this article!",
+                    text: dictionary.shareText,
                     url: window.location.href,
                 });
                 setShared(true);
             } catch (err) {
-                console.error("Share failed:", err);
+                console.error(dictionary.shareFailed, err);
             }
         } else {
-            alert("Sorry, your browser doesn't support sharing.");
+            alert(dictionary.shareNotSupported);
         }
     }
 
@@ -33,17 +33,17 @@ export default function ActionButtons({ readTime = "7 min read" }) {
                 aria-label="Share article"
             >
                 <ShareIcon />
-                <span>{shared ? "Shared!" : "Share"}</span>
+                <span>{shared ? dictionary.shared : dictionary.share}</span>
             </button>
 
             <button
                 className="flex items-center space-x-2 text-sm hover:text-gray-600 transition-colors"
                 aria-label="Bookmark article"
-                onClick={() => alert("Bookmark feature coming soon!")}
+                onClick={() => alert(`${dictionary.bookmarkComingSoon}!`)}
                 type="button"
             >
                 <BookmarkIcon />
-                <span>Bookmark</span>
+                <span>{dictionary.bookmark}</span>
             </button>
 
             <div className="flex items-center space-x-2 text-sm text-gray-600">

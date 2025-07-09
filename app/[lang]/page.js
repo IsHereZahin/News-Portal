@@ -3,7 +3,7 @@ import NewsGrid from "@/components/NewsGrid";
 import NotFoundArticle from "@/components/NotFoundArticle";
 import { getArticles } from "@/data/getData";
 
-export default async function HomePage() {
+export default async function HomePage({ params: { lang } }) {
   const articles = await getArticles();
 
   const featuredStory =
@@ -15,8 +15,8 @@ export default async function HomePage() {
     <main className="max-w-7xl mx-auto px-4 py-8">
       {articles.length > 0 ? (
         <>
-          <FeaturedStory article={featuredStory} />
-          <NewsGrid articles={articles} />
+          <FeaturedStory lang={lang} article={featuredStory} />
+          <NewsGrid lang={lang} articles={articles} />
         </>
       ) : (
         <NotFoundArticle />

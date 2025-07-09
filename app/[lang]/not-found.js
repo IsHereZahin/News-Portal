@@ -1,6 +1,6 @@
 export default function NotFound() {
   return (
-    <section className="min-h-[80vh] flex items-center justify-center bg-gray-100 dark:bg-neutral-900 px-6">
+    <section className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-neutral-900 px-6">
       <div className="max-w-xl text-center">
         <h1 className="text-7xl font-bold text-gray-900 dark:text-white mb-4">
           404!

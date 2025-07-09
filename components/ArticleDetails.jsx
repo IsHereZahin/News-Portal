@@ -2,7 +2,7 @@ import { getDateDifferenceFromNow } from "@/utils/date";
 import Image from "next/image";
 import ActionButtons from "./ActionButtons";
 
-export default function ArticleDetails({ article }) {
+export default function ArticleDetails({ article, dictionary }) {
     const { article_id, title, description, content, pubDate, author, avatar, comments, category, image_url } = article;
 
     return (
@@ -35,7 +35,7 @@ export default function ArticleDetails({ article }) {
                             {content}
                         </p>
                     </div>
-                    <ActionButtons />
+                    <ActionButtons dictionary={dictionary} />
                 </article>
 
                 <aside className="lg:col-span-1">
@@ -46,12 +46,12 @@ export default function ArticleDetails({ article }) {
                         </div>
 
                         <div>
-                            <p className="text-lg font-medium mb-2">{comments || 0} comments</p>
-                            <a href="#" className="text-sm text-gray-600 hover:text-black transition-colors">Join the discussion</a>
+                            <p className="text-lg font-medium mb-2">{comments || 0} {dictionary.comments}</p>
+                            <a href="#" className="text-sm text-gray-600 hover:text-black transition-colors">{dictionary.joinDiscussion}</a>
                         </div>
 
                         <div>
-                            <p className="text-sm text-gray-600 mb-1">Category</p>
+                            <p className="text-sm text-gray-600 mb-1">{dictionary.category}</p>
                             {Array.isArray(category) && category.length > 0 && (
                                 category.map((cat) => (
                                     <p className="font-medium" key={cat}>{cat}</p>

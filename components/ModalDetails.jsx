@@ -1,7 +1,7 @@
 import Image from "next/image";
 import ActionButtons from "./ActionButtons";
 
-export default function ModalDetails({ article }) {
+export default function ModalDetails({ article, dictionary }) {
     const { title, description, content, image_url } = article;
 
     return (
@@ -36,7 +36,7 @@ export default function ModalDetails({ article }) {
                 </p>
             </div>
 
-            <ActionButtons />
+            <ActionButtons dictionary={dictionary} />
         </article>
     )
 }
