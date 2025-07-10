@@ -1,14 +1,15 @@
+import { getDictionary } from "@/app/[lang]/dictionaries";
+import { calculateReadTime } from "@/utils/readTime";
 import { truncateText } from "@/utils/truncateText";
 import Image from "next/image";
 import Link from "next/link";
 import AuthorAvatar from "./ui/AuthorAvatar";
 import AuthorName from "./ui/AuthorName";
-import CommentCount from "./ui/CommentCount";
 import PublishedTime from "./ui/PublishedTime";
-import { getDictionary } from "@/app/[lang]/dictionaries";
+import ReadTimeBadge from "./ui/ReadTimeBadge";
 
 export default async function NewsCard({ article, lang }) {
-    const { article_id, title, description, pubDate, author, avatar, comments, category, image_url } = article;
+    const { article_id, title, description, content, pubDate, author, avatar, comments, category, image_url } = article;
     const dictionary = await getDictionary(lang);
 
     return (
@@ -37,7 +38,7 @@ export default async function NewsCard({ article, lang }) {
                         ))
                     )}
 
-                    <CommentCount dictionary={dictionary} count={comments || 0} />
+                    <ReadTimeBadge readTime={calculateReadTime(title, description, content)} dictionary={dictionary} />
                 </div>
 
                 <Link
