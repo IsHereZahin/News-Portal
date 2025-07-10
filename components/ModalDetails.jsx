@@ -1,5 +1,6 @@
 import Image from "next/image";
 import ActionButtons from "./ActionButtons";
+import { calculateReadTime } from "@/utils/readTime";
 
 export default function ModalDetails({ article, dictionary }) {
     const { title, description, content, image_url } = article;
@@ -36,7 +37,7 @@ export default function ModalDetails({ article, dictionary }) {
                 </p>
             </div>
 
-            <ActionButtons dictionary={dictionary} />
+            <ActionButtons dictionary={dictionary} readTime={calculateReadTime(title, description, content)} />
         </article>
     )
 }

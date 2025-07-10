@@ -1,6 +1,7 @@
 import { getDateDifferenceFromNow } from "@/utils/date";
 import Image from "next/image";
 import ActionButtons from "./ActionButtons";
+import { calculateReadTime } from "@/utils/readTime";
 
 export default function ArticleDetails({ article, dictionary }) {
     const { article_id, title, description, content, pubDate, author, avatar, comments, category, image_url } = article;
@@ -35,7 +36,7 @@ export default function ArticleDetails({ article, dictionary }) {
                             {content}
                         </p>
                     </div>
-                    <ActionButtons dictionary={dictionary} />
+                    <ActionButtons dictionary={dictionary} readTime={calculateReadTime(title, description, content)} />
                 </article>
 
                 <aside className="lg:col-span-1">

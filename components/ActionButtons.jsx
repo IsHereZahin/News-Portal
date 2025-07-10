@@ -5,7 +5,7 @@ import BookmarkIcon from "./icons/BookmarkIcon";
 import ClockIcon from "./icons/ClockIcon";
 import ShareIcon from "./icons/ShareIcon";
 
-export default function ActionButtons({ dictionary, readTime = "7 min read" }) {
+export default function ActionButtons({ dictionary, readTime = "7" }) {
     const [shared, setShared] = useState(false);
 
     async function handleShare() {
@@ -48,7 +48,7 @@ export default function ActionButtons({ dictionary, readTime = "7 min read" }) {
 
             <div className="flex items-center space-x-2 text-sm text-gray-600">
                 <ClockIcon />
-                <span>{readTime}</span>
+                <span>{readTime}{" "}{dictionary.minRead}</span>
             </div>
         </div>
     );

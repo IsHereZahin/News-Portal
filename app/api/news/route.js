@@ -14,6 +14,7 @@ export async function GET() {
     });
 }
 
+// extra api endpoints for testing
 // POST /api/news
 export async function POST(request) {
     try {
